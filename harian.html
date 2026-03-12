@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Daftar Kegiatan Harian</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.0/dist/cerulean/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #2980b9;
+      background-image: linear-gradient(135deg, #1a5276, #2e86c1, #5dade2);
+      min-height: 100vh;
+    }
+
+    .paper {
+      background-color: #fffef9;
+      border-radius: 3px;
+      box-shadow:
+        0 1px 1px rgba(0,0,0,0.15),
+        0 6px 0 -3px #f0efea,
+        0 7px 1px -3px rgba(0,0,0,0.1),
+        0 12px 0 -6px #e8e7e2,
+        0 13px 1px -6px rgba(0,0,0,0.08);
+      padding: 28px;
+    }
+
+    .paper .card-title {
+      color: #1a5276;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="d-flex justify-content-center align-items-center min-vh-100">
+
+  <div class="paper" style="width: 400px;">
+    <h5 class="card-title text-center mb-1">📋 Daftar Kegiatan Harian</h5>
+    <p class="text-center text-muted small mb-3" id="tanggal"></p>
+    <hr>
+
+    <!-- Form Input -->
+    <div class="input-group mb-3">
+      <input type="text" id="inputKegiatan" class="form-control" placeholder="Tambah kegiatan...">
+      <button class="btn btn-primary" onclick="tambah()">Tambah</button>
+    </div>
+
+    <!-- Daftar Kegiatan -->
+    <ul class="list-group" id="daftarKegiatan"></ul>
+    <p class="text-muted text-center mt-3 small" id="kosong">Belum ada kegiatan.</p>
+  </div>
+
+  <script>
+    const now = new Date();
+    document.getElementById('tanggal').textContent =
+      now.toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+
+    function tambah() {
+      const input = document.getElementById('inputKegiatan');
+      const teks = input.value.trim();
+      if (!teks) return;
+
+      document.getElementById('kosong').style.display = 'none';
+
+      const li = document.createElement('li');
+      li.className = 'list-group-item d-flex justify-content-between align-items-center';
+      li.innerHTML = `
+        <span>${teks}</span>
+        <button class="btn btn-outline-danger btn-sm" onclick="hapus(this)">Hapus</button>
+      `;
+
+      document.getElementById('daftarKegiatan').appendChild(li);
+      input.value = '';
+      input.focus();
+    }
+
+    function hapus(btn) {
+      btn.parentElement.remove();
+      if (document.getElementById('daftarKegiatan').children.length === 0) {
+        document.getElementById('kosong').style.display = 'block';
+      }
+    }
+
+    document.getElementById('inputKegiatan').addEventListener('keydown', e => {
+      if (e.key === 'Enter') tambah();
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
