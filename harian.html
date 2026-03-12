@@ -33,25 +33,29 @@
 <body class="d-flex justify-content-center align-items-center min-vh-100">
 
   <div class="paper" style="width: 400px;">
-    <h5 class="card-title text-center mb-1">📋 Daftar Kegiatan Harian</h5>
+    <h5 class="card-title text-center mb-1">Daftar Kegiatan Harian</h5>
     <p class="text-center text-muted small mb-3" id="tanggal"></p>
+    <p class="text-center fw-bold mb-3" id="jam" style="font-size: 1.5rem; color: #1a5276;"></p>
     <hr>
-
-    <!-- Form Input -->
     <div class="input-group mb-3">
       <input type="text" id="inputKegiatan" class="form-control" placeholder="Tambah kegiatan...">
       <button class="btn btn-primary" onclick="tambah()">Tambah</button>
     </div>
-
-    <!-- Daftar Kegiatan -->
     <ul class="list-group" id="daftarKegiatan"></ul>
     <p class="text-muted text-center mt-3 small" id="kosong">Belum ada kegiatan.</p>
   </div>
 
   <script>
-    const now = new Date();
-    document.getElementById('tanggal').textContent =
-      now.toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    function updateWaktu() {
+        const now = new Date();
+        document.getElementById('tanggal').textContent =
+            now.toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+        document.getElementById('jam').textContent =
+            now.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+    }
+
+    updateWaktu();
+    setInterval(updateWaktu, 1000);
 
     function tambah() {
       const input = document.getElementById('inputKegiatan');
